@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:3201:3201"
+    environment:
+      DEMO_DATA_DIR: /app/data/demo-instance
+    volumes:
+      - sales-plan-demo:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "if(!require('node:fs').existsSync('/app/data/demo-instance/private-manifest.json'))process.exit(1);fetch('http://127.0.0.1:3201/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      start_period: 25s
+volumes:
+  sales-plan-demo:

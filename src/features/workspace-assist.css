@@ -1,0 +1,71 @@
+.workspace-auto-actions,
+.workspace-discovery-results {
+  display: grid;
+  gap: 0;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workspace-auto-actions > li,
+.workspace-discovery-results > li {
+  min-width: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.workspace-auto-actions p,
+.workspace-discovery-results p {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.workspace-discovery-results > li,
+.workspace-discovery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.workspace-discovery {
+  justify-content: flex-start;
+  margin-top: 12px;
+}
+
+.workspace-discovery > label:first-child {
+  flex: 1 1 220px;
+}
+
+.workspace-discovery label,
+.workspace-auto-policy label {
+  min-width: 0;
+}
+
+.workspace-discovery input,
+.workspace-discovery select,
+.workspace-auto-policy input:not([type="checkbox"]) {
+  max-width: 100%;
+  margin-bottom: 0;
+}
+
+.workspace-auto-policy fieldset {
+  min-width: 0;
+  margin: 10px 0;
+  padding: 4px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.workspace-auto-actions .actions {
+  margin-top: 8px;
+}
+
+.workspace-auto-actions button:focus-visible,
+.workspace-discovery button:focus-visible,
+.workspace-discovery-results button:focus-visible {
+  outline: 2px solid var(--color-brand-hover);
+  outline-offset: 3px;
+}
